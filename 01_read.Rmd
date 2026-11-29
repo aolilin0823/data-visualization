@@ -2,7 +2,9 @@
 title: "The Uneven Geography of Fair Pay in London"
 author: "Shi Chen"
 date: "`r Sys.Date()`"
-output: html_document
+output:
+  word_document: default
+  html_document: default
 ---
 
 ```{r setup, include=FALSE}
@@ -15,6 +17,7 @@ library(readr)
 library(dplyr)
 library(ggplot2)
 library(tidyr)
+library(knitr)
 
 datdir <- "D:/数字可视化/London_Living_Wage_Project/02_Analysis/R/chart_data"
 
@@ -55,7 +58,7 @@ d_ind7_annual<-d_ind7_long%>%
     iqr_pp      = round(IQR(value), 2),
     .groups     = "drop"
    
-  )
+  )%>%kable(digits = 2)
 
 d_ind7_annual
 ```

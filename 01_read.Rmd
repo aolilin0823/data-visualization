@@ -58,9 +58,9 @@ d_ind7_annual<-d_ind7_long%>%
     iqr_pp      = round(IQR(value), 2),
     .groups     = "drop"
    
-  )%>%kable(digits = 2)
+  )
 
-d_ind7_annual
+kable(d_ind7_annual)
 ```
 
 #Plot A: borough range trend, 2016-2022(p)
